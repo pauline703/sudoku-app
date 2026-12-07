@@ -15,7 +15,9 @@ A Sudoku game built with Python, Flask, HTML, CSS and JavaScript. The applicatio
 - Standalone Windows desktop version
 
 ## Screenshot
-![Sudoku application](screenshots/sudoku.png)
+<p align="center">
+  <img src="screenshots/sudoku.png" alt="Sudoku application" width="400">
+</p>
 
 ## Technologies
 
