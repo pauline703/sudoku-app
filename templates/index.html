@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>Sudoku</h1>
+
+    <form action="/solve" method="POST">
+    <table class="sudoku">
+    {% for row in sudoku %}
+    {% set row_index = loop.index0 %}
+    <tr>
+        {% for number in row %}
+        {% set column_index = loop.index0 %}
+        <td class="
+            {% if column_index in [2, 5] %}block-right{% endif %}
+            {% if row_index in [2, 5] %}block-bottom{% endif %}
+        ">
+        
+        <div class="cell-container">
+            <input
+                type="text"
+                inputmode="numeric"
+                maxlength="1"
+                pattern="[1-9]"
+                value="{{ number if number != 0 else '' }}"
+                {% if puzzle[row_index][column_index] != 0 or finished_at is not none %}readonly{% endif %}
+                aria-label="Row {{ row_index + 1 }}, Column {{ column_index + 1 }}"
+                name="cell"
+            >
+
+            <div class="cell-notes"
+                data-row="{{ row_index }}"
+                data-column="{{ column_index }}">
+                {% set cell_notes = notes.get(row_index|string ~ '-' ~ column_index|string, []) %}
+
+                {% for candidate in range(1, 10) %}
+                    <span data-number="{{ candidate }}">
+                        {{ candidate if candidate in cell_notes else '' }}
+                    </span>
+                {% endfor %}
+            </div>
+        </div>
+
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+    </table>
+
+    <div class="number-pad">
+    {% for number in range(1, 10) %}
+        <button
+            type="button"
+            class="number-button"
+            data-number="{{ number }}"
+        >
+            {{ number }}
+        </button>
+    {% endfor %}
+</div>
+
+<button type="button" id="erase-button">Erase</button>
+<div class="timer">
+    Time: <span id="timer">00:00</span>
+    </div>
+<button type="submit">Solve Sudoku</button>
+<button type="button" id="check-button">Check Solution</button>
+<button type="button" id="hint-button">Hint</button>
+<button type="button" id="reset-button">Reset</button>
+<button type="button" id="notes-button">Notes: Off</button>
+</form>
+
+<form action="/new-game" method="POST">
+    <label for="difficulty">Difficulty:</label>
+
+    <select name="difficulty" id="difficulty">
+        <option value="easy" {% if difficulty == "easy" %}selected{% endif %}>Easy</option>
+        <option value="medium" {% if difficulty == "medium" %}selected{% endif %}>Medium</option>
+        <option value="hard" {% if difficulty == "hard" %}selected{% endif %}>Hard</option>
+        <option value="expert" {% if difficulty == "expert" %}selected{% endif %}>Expert</option>
+    </select>
+
+    <button type="submit" id="new-game-button">New Game</button>
+</form>
+
+<script>
+    const startTime = {{ start_time | tojson }};
+    let finishedAt = {{ finished_at | tojson }};
+    let completionType = {{ completion_type | tojson }};
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
