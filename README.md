@@ -28,7 +28,7 @@ Python · Flask · JavaScript · HTML · CSS · pywebview · PyInstaller
 Install the dependencies:
 
 ```bash
-pip install flask pywebview
+pip install -r requirements.txt
 ```
 
 Start the web version:
